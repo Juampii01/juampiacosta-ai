@@ -19,7 +19,7 @@
   <a class="fj-marca" href="/">{{LOGO}}<span>Forja <b>IA</b></span></a>
 
   <form id="paso-email" class="fj-card fj-form" novalidate>
-    <span class="fj-eyebrow">Paso 1 de 2</span>
+    <span class="fj-eyebrow">Paso 1 de 2 · tu email</span>
     <h1>Entra con tu email</h1>
     <p class="fj-desc">Te mandamos un código de 6 números. Sin contraseñas. Si compraste, usa el email del pago y se te abre todo.</p>
     <label for="email">Tu email</label>
@@ -27,12 +27,13 @@
     <p class="fj-error" role="alert"></p>
     <button class="fj-btn fj-btn-primario" type="submit">Mandarme el código →</button>
     <p class="fj-nota">¿Primera vez? Es lo mismo: con tu email quedas registrado y se te abren las guías gratis.</p>
+    <p class="fj-nota">¿Problemas para entrar? <a href="https://wa.me/5491130043803?text=Hola%20Juampi%2C%20no%20puedo%20entrar%20a%20Forja%20IA." target="_blank" rel="noopener">Escríbeme por WhatsApp</a> y te ayudo.</p>
   </form>
 
   <form id="paso-codigo" class="fj-card fj-form" novalidate hidden>
-    <span class="fj-eyebrow">Paso 2 de 2</span>
+    <span class="fj-eyebrow">Paso 2 de 2 · el código</span>
     <h1>Revisa tu mail</h1>
-    <p class="fj-desc">Te mandamos el código a <b id="email-mostrado"></b>. Vence en 10 minutos. Si no lo ves, busca en spam o promociones.</p>
+    <p class="fj-desc">Te mandamos el código a <b id="email-mostrado"></b>. Vence en 10 minutos. Si no lo ves, busca en spam o promociones. ¿Sigue sin llegar? <a href="https://wa.me/5491130043803?text=Hola%20Juampi%2C%20no%20me%20llega%20el%20c%C3%B3digo%20de%20Forja%20IA." target="_blank" rel="noopener">Escríbeme por WhatsApp</a>.</p>
     <label for="codigo">Código de 6 números</label>
     <input id="codigo" name="codigo" class="fj-codigo" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]*" required placeholder="000000">
     <p class="fj-error" role="alert"></p>

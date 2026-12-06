@@ -20,7 +20,7 @@
       ["Aprender", "📚"], ["Que me lo instalen en mi negocio", "🛠️"]] },
     { id: "foco", b: 2, tipo: "lista", q: "¿Qué te gustaría resolver primero con IA?", sub: "Con esto te armo tu sección de recomendados.", ops: [
       ["Atención y WhatsApp", "💬"], ["Contenido y redes", "🎬"], ["Ventas y seguimiento", "🤝"], ["Administración y planillas", "📊"], ["Crear apps o webs", "💻"]] },
-    { id: "inversion", b: 2, tipo: "lista", q: "¿Comprarías el acceso completo por US$ 24,90?", sub: "Ese precio es hasta el 30 de noviembre. Después pasa a US$ 44,90.", ops: [
+    { id: "inversion", b: 2, tipo: "lista", q: "¿Comprarías el acceso completo por US$ 44,90?", sub: "Pago único, es tuyo para siempre.", ops: [
       ["Sí, ahora", "✅"], ["Más adelante", "📅"], ["Por ahora solo lo gratis", "🎁"]] },
     { id: "pais", b: 3, tipo: "paises", q: "¿Desde dónde me escribes?", ops: [
       ["Argentina", "🇦🇷", "+54 9"], ["México", "🇲🇽", "+52"], ["Colombia", "🇨🇴", "+57"], ["Chile", "🇨🇱", "+56"],
@@ -189,7 +189,7 @@
     if (p.id === "objetivo" && SIN_OBJETIVO[sit]) q.ops = p.ops.filter(function (o) { return SIN_OBJETIVO[sit].indexOf(o[0]) < 0; });
     // Con la oferta por única vez activa (Panel), la pregunta del precio muestra el precio de la oferta
     var o = window.FJ && FJ.oferta && !FJ.ofertaMostrada ? FJ.oferta : null;
-    if (p.id === "inversion" && o) { q.q = "¿Comprarías el acceso completo por US$ " + o.precio + "?"; q.sub = "Es solo ahora, al registrarte. Después queda en US$ " + o.antes + " hasta el 30 de noviembre y luego pasa a US$ 44,90."; }
+    if (p.id === "inversion" && o) { q.q = "¿Comprarías el acceso completo por US$ " + o.precio + "?"; q.sub = "Es solo ahora, al registrarte. Después queda en US$ 44,90."; }
     return q;
   }
 
@@ -307,10 +307,10 @@
   function resultado() {
     var id = rutaPara(st.resp), ruta = (window.RUTAS || []).filter(function (r) { return r.id === id; })[0];
     var instalar = st.resp.objetivo === "Que me lo instalen en mi negocio";
-    // Oferta por única vez activa (Panel): se la ofrece a todos al terminar. Si no, solo a quien dijo «Sí, ahora», a 24,90.
+    // Oferta por única vez activa (Panel): se la ofrece a todos al terminar. Si no, solo a quien dijo «Sí, ahora», a 44,90.
     var oferta = window.FJ && FJ.gratis && FJ.oferta && !FJ.ofertaMostrada ? FJ.oferta : null;
     var compra = window.FJ && FJ.gratis && FJ.desbloquear && (oferta || st.resp.inversion === "Sí, ahora");
-    var precio = oferta ? oferta.precio : "24,90";
+    var precio = oferta ? oferta.precio : "44,90";
     var dm = (window.REDES && REDES.dm) || "https://ig.me/m/juampiiacosta.ai";
     Sfx.gran(); confeti(70); progreso();
     el.cuerpo.innerHTML = '<div class="bv-espera"><span class="bv-icono" aria-hidden="true">🎉</span><p class="bv-ceja">Perfil completo</p>' +

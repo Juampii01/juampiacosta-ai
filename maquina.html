@@ -128,7 +128,7 @@
 </table></div>
 <blockquote>
 <p>¿Te trabaste? Pregúntale a <strong>Maestro</strong> (en el menú, <a href="/maestro">/maestro</a>) con el mensaje de error exacto.</p>
-</blockquote> (contenido/maquina.md), 0,4 MB, 1,2 MB y d249d7b0 -->
+</blockquote> (contenido/maquina.md), 0,4 MB, 1,2 MB y 822ca26e -->
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -138,16 +138,16 @@
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="web/base.css?v=d249d7b0">
-<link rel="stylesheet" href="web/tema.css?v=d249d7b0">
-<link rel="stylesheet" href="web/bienvenida.css?v=d249d7b0">
-<link rel="stylesheet" href="web/forja.css?v=d249d7b0">
-<script src="web/tema.js?v=d249d7b0"></script>
-<link rel="icon" href="web/favicon.svg?v=d249d7b0" type="image/svg+xml">
+<link rel="stylesheet" href="web/base.css?v=822ca26e">
+<link rel="stylesheet" href="web/tema.css?v=822ca26e">
+<link rel="stylesheet" href="web/bienvenida.css?v=822ca26e">
+<link rel="stylesheet" href="web/forja.css?v=822ca26e">
+<script src="web/tema.js?v=822ca26e"></script>
+<link rel="icon" href="web/favicon.svg?v=822ca26e" type="image/svg+xml">
 </head>
 <body class="fj-app" data-seccion="maquina" data-raiz="/">
-<script src="web/guias-web.js?v=d249d7b0"></script>
-<script src="web/comun.js?v=d249d7b0"></script>
+<script src="web/guias-web.js?v=822ca26e"></script>
+<script src="web/comun.js?v=822ca26e"></script>
 <main class="fj-main ancho fj-sis">
   <section class="fj-card fj-sis-cab">
     <span class="fj-eyebrow">Gratis por registrarte</span>
@@ -300,14 +300,14 @@
 </blockquote>
   </article>
 </main>
-<script src="web/shell.js?v=d249d7b0"></script>
-<script src="web/bienvenida.js?v=d249d7b0"></script>
+<script src="web/shell.js?v=822ca26e"></script>
+<script src="web/bienvenida.js?v=822ca26e"></script>
 <script>
 // Pack completo de NovaCut: se baja con el acceso completo; con el plan gratis abre la ventana de compra
 (function () {
   var c = document.getElementById("mq-nc-acc");
   if (FJ.gratis) {
-    c.innerHTML = '<button type="button" class="fj-btn fj-btn-borde" id="mq-nc-btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Viene con el acceso completo</button><span>US$ 24,90 pago único, con las 138 guías y los sistemas.</span>';
+    c.innerHTML = '<button type="button" class="fj-btn fj-btn-borde" id="mq-nc-btn"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Viene con el acceso completo</button><span>US$ 44,90 pago único, con las guías y los sistemas.</span>';
     document.getElementById("mq-nc-btn").addEventListener("click", function () { if (FJ.desbloquear) FJ.desbloquear("novacut"); else location.href = "/?plan=1#precio"; });
   } else {
     c.innerHTML = '<a class="fj-btn fj-btn-primario" href="/descargas/novacut-skills.zip" download="novacut-skills.zip">Descargar NovaCut completo (ZIP · 1,2 MB)</a><span>Instálalo después de la Máquina: no pisa nada.</span>';

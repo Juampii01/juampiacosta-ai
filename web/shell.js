@@ -155,9 +155,9 @@ var FJ = (function () {
         ok('<b>Maestro</b>, tu tutor con IA, y todo lo que se sume después') +
       '</ul>' +
       '<div class="fj-paywall-valor">Todo esto armado como curso vale tranquilamente más de US$ 200. Y con un solo cliente al que le vendas un sistema lo recuperas varias veces.</div>' +
-      '<div class="fj-paywall-precio"><s>US$ 44,90</s><b>US$ 24,90</b><span>pago único · es tuyo para siempre<br>precio de lanzamiento hasta el 30 de noviembre</span></div>' +
-      '<a class="fj-btn fj-btn-primario fj-paywall-pagar" id="fj-pw-hotmart" href="' + HOTMART + '" target="_blank" rel="noopener">Desbloquear todo · US$ 24,90</a>' +
-      '<a class="fj-btn fj-btn-borde fj-paywall-mp" href="' + MPAGO + '" target="_blank" rel="noopener">Estoy en Argentina: Mercado Pago ($ 39.000)</a>' +
+      '<div class="fj-paywall-precio"><b>US$ 44,90</b><span>pago único · es tuyo para siempre</span></div>' +
+      '<a class="fj-btn fj-btn-primario fj-paywall-pagar" id="fj-pw-hotmart" href="' + HOTMART + '" target="_blank" rel="noopener">Desbloquear todo · US$ 44,90</a>' +
+      '<a class="fj-btn fj-btn-borde fj-paywall-mp" href="' + MPAGO + '" target="_blank" rel="noopener">Estoy en Argentina: Mercado Pago (en pesos)</a>' +
       '<p class="fj-paywall-nota" id="fj-pw-nota"></p>' +
       '</div>';
     document.body.appendChild(caja);
@@ -253,7 +253,7 @@ var FJ = (function () {
     setTimeout(function () { abrir(pedida === "1" ? "precio" : "guia:" + pedida); }, 300);
   }
 
-  // Aviso arriba del Classroom: «¿Te gustaría tener el acceso completo por solo US$ 24,90?»
+  // Aviso arriba del Classroom: «¿Te gustaría tener el acceso completo por US$ 44,90?»
   // «Sí, lo quiero» abre la ventana de compra; «Ahora no» lo esconde 3 días. Todo queda anotado para el Panel.
   if (/^\/recursos(\.html)?$/.test(location.pathname)) {
     var NO = "fj_oferta_no", esconder = false;
@@ -262,9 +262,9 @@ var FJ = (function () {
     if (!esconder && main) {
       var av = document.createElement("section");
       av.className = "fj-oferta";
-      av.innerHTML = '<div class="tx"><span class="eb"><i></i>Precio de lanzamiento · hasta el 30 de noviembre</span>' +
-        '<h2>¿Te gustaría tener el acceso completo por solo <b>US$ 24,90</b>?</h2>' +
-        '<p>Las ' + FJ.total + ' guías, el roadmap para vender IA, los sistemas listos para replicar y Maestro. Pago único, es tuyo para siempre. Desde el 1/12 pasa a US$ 44,90.</p></div>' +
+      av.innerHTML = '<div class="tx"><span class="eb"><i></i>Acceso completo · pago único</span>' +
+        '<h2>¿Te gustaría tener el acceso completo por <b>US$ 44,90</b>?</h2>' +
+        '<p>Las ' + FJ.total + ' guías, el roadmap para vender IA, los sistemas listos para replicar y Maestro. Pago único, es tuyo para siempre.</p></div>' +
         '<div class="acc"><button type="button" class="si">Sí, lo quiero →</button>' +
         '<span class="mini">Hoy tienes ' + FJ.abiertas + ' de ' + FJ.total + ' abiertas</span>' +
         '<button type="button" class="no">Ahora no</button></div>';

@@ -1,0 +1,16 @@
+User-agent: *
+Allow: /$
+Disallow: /api/
+Disallow: /inicio
+Disallow: /recursos
+Disallow: /biblioteca
+Disallow: /sistemas
+Disallow: /comunidad
+Disallow: /calendario
+Disallow: /cuenta
+Disallow: /maestro
+Disallow: /panel
+Disallow: /guias/
+Disallow: /descargas/
+
+Sitemap: https://www.forjaia.com/sitemap.xml

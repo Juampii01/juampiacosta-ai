@@ -11,6 +11,7 @@ import { next, rewrite } from "@vercel/functions";
 import { ACCESS_COOKIE_NAME, ACCESS_COOKIE_MAX_AGE, AVISO_COOKIE_NAME, leerCookie, nivelDe, valorCookie } from "./lib/acceso.js";
 import { GUIAS_GRATIS } from "./lib/gratis.js";
 import { esAdmin } from "./lib/sesion.js";
+import { accesoAnulado } from "./lib/vigencia.js";
 
 export const config = {
   matcher: [
@@ -70,7 +71,13 @@ export function conUtm(destino, params) {
 export default async function middleware(request) {
   const url = new URL(request.url);
   const p = await leerCookie(valorCookie(request.headers.get("cookie"), ACCESS_COOKIE_NAME), process.env.ACCESS_SECRET);
-  const nivel = nivelDe(p);
+  let nivel = nivelDe(p);
+  // Si la compra se anuló (reembolso o contracargo), el acceso de pago deja de valer aunque la cookie siga firmada.
+  // Solo se mira a quien entró con email: las cookies de clave («clave:…») y las del equipo no se tocan.
+  if (nivel === "pago" && p && typeof p.m === "string" && p.m.includes("@") && !esAdmin(p.m)) {
+    const clave = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+    if (await accesoAnulado(p.m, { url: process.env.SUPABASE_URL, clave })) nivel = "gratis";
+  }
   // Quien ya está adentro no ve la página de venta: va directo a su Inicio. Si venía a ver el precio
   // (/?plan=1, /?bloqueada=...), con plan gratis se le abre ahí la ventana «Desbloquear todo».
   if (nivel && (url.pathname === "/" || url.pathname === "/index.html") && !["error", "volver"].some((k) => url.searchParams.has(k))) {

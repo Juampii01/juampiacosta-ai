@@ -68,7 +68,7 @@
       '<h3 id="fj-sig-tit">' + candado + esc(spGuia.t) + '</h3>' +
       '<p class="fj-sig-paso">' + esc(sp.paso) + ' <small>' + spGuia.min + ' min</small></p>' +
       (sp.despues.length ? '<p class="fj-sig-despues">Después: ' + sp.despues.map(function (s) { var x = porSlug(s); return x ? esc(x.t) : ""; }).filter(Boolean).join(" · ") + '</p>' : '') +
-      '<button type="button" class="fj-btn fj-btn-primario" id="fj-sig-btn">Desbloquear y seguir · US$ 24,90</button>' +
+      '<button type="button" class="fj-btn fj-btn-primario" id="fj-sig-btn">Desbloquear y seguir · US$ 44,90</button>' +
       '<p class="fj-sig-nota">Está en el acceso completo: las ' + FJ.total + ' guías, pago único y es tuyo para siempre.</p>';
     var art = document.getElementById("guia");
     var antes = art.querySelector(".relacionadas") || art.querySelector(".cta-card");
