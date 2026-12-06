@@ -339,7 +339,7 @@ footer a{color:#A1A1AA;text-decoration:underline}
 
       <div class="ctl">
         <button class="lbtn go" id="lbtn" aria-label="Escuchar la llamada real"><span class="pl"><svg id="plico" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></span><span id="ltxt">Escuchar la llamada real</span></button>
-        <div class="bar-w" id="barw"><span id="tcur">0:00</span><div class="track" id="track"><i id="fill"></i></div><span>2:29</span></div>
+        <div class="bar-w" id="barw"><span id="tcur">0:00</span><div class="track" id="track"><i id="fill"></i></div><span id="trem" title="Tiempo restante">-2:29</span></div>
       </div>
     </div>
   </div>
@@ -496,7 +496,7 @@ footer a{color:#A1A1AA;text-decoration:underline}
   /* ---- elementos ---- */
   var aud=$('#aud'),views={ring:$('#v-ring'),call:$('#v-call'),done:$('#v-done')},chat=$('#chat'),timer=$('#timer'),status=$('#status'),wave=$('#wave'),
       fcs=[$('#fc1'),$('#fc2'),$('#fc3')],cards={serv:$('#c-serv'),hor:$('#c-hor'),ped:$('#c-ped'),sab:$('#c-sab'),hum:$('#c-hum')},
-      lbtn=$('#lbtn'),ltxt=$('#ltxt'),plico=$('#plico'),barw=$('#barw'),tcur=$('#tcur'),fill=$('#fill'),track=$('#track');
+      lbtn=$('#lbtn'),ltxt=$('#ltxt'),plico=$('#plico'),barw=$('#barw'),tcur=$('#tcur'),fill=$('#fill'),trem=$('#trem'),track=$('#track');
   for(var i=0;i<24;i++){var b=document.createElement('i');b.style.animationDelay=(i*0.07)+'s';b.style.animationDuration=(0.6+((i*37)%7)/10)+'s';wave.appendChild(b)}
 
   var SLOTS={
@@ -559,8 +559,8 @@ footer a{color:#A1A1AA;text-decoration:underline}
 
   function frame(now){
     var dt=Math.min((now-last)/1000,.1);last=now;var t;
-    if(mode==='play'||mode==='pause'){t=Math.min(aud.currentTime,END-.01);fill.style.width=(t/END*100)+'%';tcur.textContent=fmt(t)}
-    else if(mode==='ended'){t=END+1;fill.style.width='100%';tcur.textContent=fmt(END);endedFor+=dt;if(endedFor>5){mode='idle';vt=-3.8;lastView='';ui()}}
+    if(mode==='play'||mode==='pause'){t=Math.min(aud.currentTime,END-.01);fill.style.width=(t/END*100)+'%';tcur.textContent=fmt(t);trem.textContent='-'+fmt(Math.ceil(END-t))}
+    else if(mode==='ended'){t=END+1;fill.style.width='100%';tcur.textContent=fmt(END);trem.textContent='-0:00';endedFor+=dt;if(endedFor>5){mode='idle';trem.textContent='-'+fmt(END);vt=-3.8;lastView='';ui()}}
     else{vt+=dt*SPEED;if(vt>END+6){vt=-3.8}t=vt}
     render(t);requestAnimationFrame(frame)
   }
