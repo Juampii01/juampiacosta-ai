@@ -188,6 +188,17 @@ h2{font-size:40px;line-height:1.08;font-weight:800;letter-spacing:-.025em;margin
 .kc{background:#0f0f12;border:1px solid #25252c;border-radius:14px;padding:14px;transition:all .5s}
 .kc small{display:block;color:var(--m);font-size:11px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px}
 .kc b{font-size:14.5px;display:block;line-height:1.35}
+
+.learn{display:flex;flex-direction:column;gap:10px}
+.learn>*{opacity:0;transform:translateY(12px);transition:all .55s cubic-bezier(.2,.9,.3,1.1)}
+.learn>.on{opacity:1;transform:none}
+.lq{align-self:flex-end;max-width:86%;background:#17304f;border-radius:16px 16px 4px 16px;padding:10px 13px;font-size:14px;line-height:1.35}
+.la{align-self:flex-start;max-width:92%;background:#1d1d24;border:1px solid #2c2c33;border-radius:16px 16px 16px 4px;padding:10px 13px;font-size:14px;line-height:1.4}
+.lq em,.la em{display:block;font-style:normal;font-size:10px;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:3px}
+.lf{display:flex;align-items:center;gap:10px;background:#0f0f12;border:1px solid #25252c;border-radius:14px;padding:11px 13px;font-size:13.5px}
+.lf i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(242,107,58,.16);color:var(--o2);font-style:normal;font-weight:700;font-size:12px}
+.lf small{display:block;color:var(--m);font-size:10.5px;letter-spacing:.08em;text-transform:uppercase}
+.lf.ok{border-color:#1f5a43;background:#10241c}.lf.ok i{background:rgba(52,211,153,.18);color:var(--g)}
 .kc.hit{border-color:var(--o);box-shadow:0 0 30px rgba(242,107,58,.22);background:rgba(242,107,58,.07);transform:translateZ(30px) scale(1.03)}
 .noinv{margin-top:12px;display:flex;gap:10px;align-items:flex-start;font-size:13px;color:#C9C9D0;padding:12px 14px;border-radius:12px;border:1px dashed #3a3a42}
 .noinv svg{flex:none;margin-top:2px}
@@ -348,7 +359,7 @@ footer a{color:#A1A1AA;text-decoration:underline}
 <!-- ================= PASO A PASO ================= -->
 <section id="como">
   <div class="wrap">
-    <div class="rev"><span class="mono">Paso a paso</span><h2>Qué pasa cuando alguien llama</h2><p class="lead">Cuatro momentos, de que suena el teléfono a que el turno queda anotado. Es lo que escuchaste en la llamada.</p></div>
+    <div class="rev"><span class="mono">Paso a paso</span><h2>Qué pasa cuando alguien llama</h2><p class="lead">Cinco momentos, de que suena el teléfono a que el turno queda anotado. Es lo que escuchaste en la llamada.</p></div>
 
     <div class="step">
       <div class="txt rev"><div class="num">1</div><h3>Atiende al instante</h3><p>Suena el teléfono y contesta con el nombre de tu negocio. Sin esperas y sin "dejá tu mensaje después del tono".</p></div>
@@ -386,7 +397,7 @@ footer a{color:#A1A1AA;text-decoration:underline}
           <div class="kc"><small>Precios</small><b>Pack relax<br>110 min · $69.000</b></div>
           <div class="kc"><small>Cómo reserva</small><b>Anota el turno y el equipo confirma por WhatsApp</b></div>
         </div>
-        <div class="noinv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF9A6B" stroke-width="2.2"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg><span>Si no sabe algo, no inventa: te lo pasa a vos.</span></div>
+        <div class="noinv"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FF9A6B" stroke-width="2.2"><path d="M12 9v4M12 17h.01"/><circle cx="12" cy="12" r="9"/></svg><span>Si no sabe algo, no inventa: avisa al equipo.</span></div>
       </div></div>
     </div>
 
@@ -403,6 +414,20 @@ footer a{color:#A1A1AA;text-decoration:underline}
       <div class="txt rev d1"><div class="num">4</div><h3>Lo resuelve o te lo pasa</h3><p>Si puede resolverlo, lo hace en la misma llamada: anota el turno y, si el cliente cambia de idea, lo ajusta. Después el equipo lo confirma por WhatsApp. Si es algo para una persona, toma los datos y te lo deriva.</p></div>
     </div>
   </div>
+
+    <div class="step">
+      <div class="txt rev"><div class="num">5</div><h3>Y si no sabe algo, aprende</h3><p>Si le preguntan algo que no tiene cargado, no inventa: avisa que es un asistente virtual y le pasa la consulta a tu equipo para que contacten a la persona. Cuando alguien responde esa pregunta, queda guardada en su base. Cada semana sabe más de tu negocio.</p></div>
+      <div class="viz rev d1"><div class="tilt panel" data-tilt id="learnp">
+        <div class="learn" id="learn">
+          <div class="lq"><em>Cliente</em>¿Tienen packs para novias?</div>
+          <div class="la"><em>Asistente</em>Te comento: soy un asistente virtual y esa información no la tengo. Ya aviso al equipo para que te contacte personalmente.</div>
+          <div class="lf"><i>1</i><div><small>Pregunta nueva</small>Sin respuesta cargada: el equipo recibe el aviso</div></div>
+          <div class="lf"><i>2</i><div><small>El equipo responde una vez</small>Pack novias: 3 servicios, desde $120.000</div></div>
+          <div class="lf ok"><i>✓</i><div><small>Agregada a la base</small>La próxima vez lo responde solo</div></div>
+        </div>
+      </div></div>
+    </div>
+
 </section>
 
 <!-- ================= LO QUE VES VOS ================= -->
@@ -588,9 +613,10 @@ footer a{color:#A1A1AA;text-decoration:underline}
     if(el.querySelector('#understand')&&!started.u){started.u=1;var ch=$$('.chip'),k=0;ch[0].classList.add('hit');ch[1].classList.add('hit');setInterval(function(){k=(k+1)%2;ch[2].classList.toggle('hit',k===1);ch[3].classList.toggle('hit',k===0)},1800)}
     if(el.querySelector('#know')&&!started.k){started.k=1;cycle($$('.kc'),1700)}
     if(el.querySelector('#cal')&&!started.c){started.c=1;var c=$('#cal');c.classList.add('go');setInterval(function(){c.classList.remove('go');void c.offsetWidth;c.classList.add('go')},9000)}
+    if(el.querySelector('#learn')&&!started.l){started.l=1;var L=[].slice.call(document.querySelectorAll('#learn>*')),n=0;(function go(){L.forEach(function(x,k){x.classList.toggle('on',k<n)});n=(n+1)%(L.length+3);setTimeout(go,n===1?900:n>L.length?2600:1500)})()}
     io.unobserve(el)})},{threshold:.18});
   $$('.rev').forEach(function(el){io.observe(el)});
-  if(reduce){$$('[data-n]').forEach(function(el){el.textContent=el.dataset.n});$('#dash').classList.add('in')}
+  if(reduce){$$('#learn>*').forEach(function(x){x.classList.add('on')});$$('[data-n]').forEach(function(el){el.textContent=el.dataset.n});$('#dash').classList.add('in')}
 })();
 </script>
 </body>
