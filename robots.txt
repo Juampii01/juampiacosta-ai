@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /$
+Allow: /servicios
 Disallow: /api/
 Disallow: /inicio
 Disallow: /recursos

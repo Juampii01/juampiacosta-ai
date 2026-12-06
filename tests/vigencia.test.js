@@ -38,3 +38,12 @@ test("precio: ninguna página pública ni el agente mencionan el lanzamiento ven
     assert.ok(!/30 de noviembre|24,90|\$ 39\.000/.test(t), `${f} todavía habla del precio de lanzamiento`);
   }
 });
+
+test("servicios: la landing pública existe, con su dirección y sin sesión obligatoria", () => {
+  const t = readFileSync("servicios.html", "utf8");
+  assert.match(t, /rel="canonical" href="https:\/\/www\.forjaia\.com\/servicios"/);
+  assert.ok(!/noindex/.test(t));
+  assert.ok(t.includes("calendly.com/juampiacosta158/forja-ia-call"));
+  const mw = readFileSync("middleware.js", "utf8");
+  assert.ok(!/\/servicios/.test(mw), "middleware no debe proteger /servicios");
+});
