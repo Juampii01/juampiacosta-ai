@@ -228,6 +228,7 @@
     "las-3-ingenierias-de-un-agente-que-funciona",
     "agente-que-mejora-sus-propios-prompts",
     "disena-tu-agente-en-una-hoja",
+    "crea-agentes-de-ia-sin-codigo-con-google-workspace-studio",
     "agente-de-atencion-con-base-de-conocimiento",
     "agente-de-whatsapp-que-atiende-y-agenda",
     "agente-que-califica-prospectos",
@@ -572,7 +573,8 @@
     "items": [
      "Claude Agent SDK para Python",
      "Claude Agent SDK para TypeScript",
-     "Claude Agent SDK Demos"
+     "Claude Agent SDK Demos",
+     "Google Workspace Studio"
     ]
    }
   ]
