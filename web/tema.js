@@ -1,3 +1,35 @@
+// Oferta de fin de año: del 24 al 31/12/2026 (hora de Argentina) el acceso cuesta US$ 29,90; el resto del año, US$ 44,90.
+// Cambia el precio que se ve y el código de oferta del link de Hotmart. Antes y después vuelve solo a 44,90.
+var FJ_OFERTA = (function () {
+  var hoy = new Date(Date.now() - 3 * 3600 * 1000).toISOString().slice(0, 10);
+  var activa = hoy >= "2026-12-24" && hoy <= "2026-12-31";
+  return { activa: activa, precio: activa ? "29,90" : "44,90", off: activa ? "2f8ood54" : "9dq6s46q" };
+})();
+(function () {
+  if (!FJ_OFERTA.activa) return;
+  function t(x) { return x.indexOf("44,90") < 0 ? x : x.split("44,90").join(FJ_OFERTA.precio); }
+  function l(x) { return x.indexOf("off=9dq6s46q") < 0 ? x : x.split("off=9dq6s46q").join("off=" + FJ_OFERTA.off); }
+  function arreglar(n) {
+    if (n.nodeType === 3) { var v = t(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; return; }
+    if (n.nodeType !== 1 || /^(SCRIPT|STYLE)$/.test(n.tagName)) return;
+    ["href", "data-base", "content"].forEach(function (a) {
+      var x = n.getAttribute(a); if (!x) return;
+      var y = a === "content" ? t(x) : l(x); if (y !== x) n.setAttribute(a, y);
+    });
+    for (var h = n.firstChild; h; h = h.nextSibling) arreglar(h);
+  }
+  function todo() { arreglar(document.documentElement); }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", todo); else todo();
+  // Lo que las páginas arman después con JavaScript (ventanas, avisos, formularios)
+  new MutationObserver(function (ms) {
+    ms.forEach(function (m) {
+      if (m.type === "attributes") { arreglar(m.target); return; }
+      m.addedNodes.forEach(arreglar);
+      if (m.type === "characterData") arreglar(m.target);
+    });
+  }).observe(document.documentElement, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ["href"] });
+})();
+
 // Modo claro / oscuro. Va en <head> para que la página no parpadee al cargar.
 // La primera vez sigue al móvil u ordenador de la persona; si pulsa el botón, se recuerda lo que eligió.
 (function () {

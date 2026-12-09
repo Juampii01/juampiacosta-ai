@@ -327,7 +327,7 @@ function pintarGuia(caja, g) {
   if (/(?:^|;\s*)jpa_nivel=gratis/.test(document.cookie)) {
     html += '<section class="g-completo glass"><span class="g-etq">Versión completa</span><h3>¿Quieres la versión completa de todos los recursos de la plataforma?</h3>' +
       '<p>Las ' + GUIAS_WEB.length + ' guías, los prompts para copiar, las herramientas con su instalación y los sistemas listos para replicar. Pago único, es tuyo para siempre.</p>' +
-      '<a class="btn-blanco" href="https://pay.hotmart.com/J108404247X?off=9dq6s46q" target="_blank" rel="noopener">Quiero el acceso completo →</a>' +
+      '<a class="btn-blanco" href="https://pay.hotmart.com/J108404247X?off=' + FJ_OFERTA.off + '" target="_blank" rel="noopener">Quiero el acceso completo →</a>' +
       '<small>Pago seguro con Hotmart. Paga con el mismo email de tu cuenta y se abre todo.</small></section>';
   }
   html += '<div class="cta-card"><h3>¿Quieres que te lo instale en tu negocio?</h3><p>Escríbeme por WhatsApp o Instagram, cuéntame qué haces y te digo qué le automatizaría.</p><a class="btn-blanco" href="' + (REDES.wa || REDES.dm) + '" target="_blank" rel="noopener">Escríbeme por WhatsApp →</a></div>';

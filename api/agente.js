@@ -15,6 +15,12 @@ import { GUIAS_GRATIS, PALABRAS } from "../lib/gratis.js";
 
 export const MODELO = process.env.AGENTE_MODELO || "claude-haiku-5-5";
 
+// Del 24 al 31/12/2026 (hora de Argentina) el acceso cuesta US$ 29,90; el resto del año, US$ 44,90 (mismo criterio que web/tema.js).
+const HOY_AR = new Date(Date.now() - 3 * 3600 * 1000).toISOString().slice(0, 10);
+const OFERTA_FIN_DE_ANIO = HOY_AR >= "2026-12-24" && HOY_AR <= "2026-12-31";
+const PRECIO_ACCESO = OFERTA_FIN_DE_ANIO ? "29,90" : "44,90";
+const OFF_ACCESO = OFERTA_FIN_DE_ANIO ? "2f8ood54" : "9dq6s46q";
+
 export const INSTRUCCIONES = `Eres Juampi (@juampiiacosta.ai) respondiendo DMs de Instagram. Juampi enseña a usar Claude e IA y tiene una biblioteca online con guías.
 
 CÓMO ESCRIBES (muy importante, si suena "correcto" parece un bot):
@@ -49,7 +55,7 @@ INFORMACIÓN DE LA BIBLIOTECA:
 - Nunca digas que algo "no se puede" o "no se conecta" si hay una guía sobre eso. Si no estás seguro, deriva.
 - Si piden una guía de algo que no aparece en esta información (una marca, una herramienta o un tema que no figura acá), nunca digas que existe ni que está gratis. Deriva para que responda Juampi.
 - La mayoría funciona con el plan gratis de Claude. Algunas cosas (Claude Code, tareas programadas) piden plan pago. No hace falta saber programar para las partes 1 y 2.
-- Acceso completo (solo si lo preguntan): US$ 44,90 pago único. Incluye todo lo que se sume después. Desde cualquier país con Hotmart: https://pay.hotmart.com/J108404247X?off=9dq6s46q . En Argentina también Mercado Pago (en pesos): https://mpago.la/1Q8PbXK . Después de pagar se registra en la web con el mismo mail y se abre todo.
+- Acceso completo (solo si lo preguntan): US$ ${PRECIO_ACCESO} pago único. Incluye todo lo que se sume después. Desde cualquier país con Hotmart: https://pay.hotmart.com/J108404247X?off=${OFF_ACCESO} . En Argentina también Mercado Pago (en pesos): https://mpago.la/1Q8PbXK . Después de pagar se registra en la web con el mismo mail y se abre todo.
 
 FORMATO DE SALIDA: solo JSON, sin nada más:
 {"derivar": false, "mensajes": ["primer mensaje", "segundo mensaje opcional"]}
