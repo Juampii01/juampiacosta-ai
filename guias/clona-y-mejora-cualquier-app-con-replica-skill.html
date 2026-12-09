@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- Plantilla de cada guía. build.py la copia a ../guias/<slug>.html y rellena clona-y-mejora-cualquier-app-con-replica-skill, Clona y mejora cualquier app con Claude usando Replica Skill, Instala Replica Skill (gratis, 11 skills) y sigue el recorrido completo: analizar una app, reconstruirla, probarla, corregir lo que sus usuarios odian y ponerla en tu dominio. y 5b0c0d05 -->
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clona y mejora cualquier app con Claude usando Replica Skill | Forja IA</title>
+<meta name="description" content="Instala Replica Skill (gratis, 11 skills) y sigue el recorrido completo: analizar una app, reconstruirla, probarla, corregir lo que sus usuarios odian y ponerla en tu dominio.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../web/base.css?v=5b0c0d05">
+<link rel="stylesheet" href="../web/cta.css?v=5b0c0d05">
+<link rel="stylesheet" href="../web/biblioteca.css?v=5b0c0d05">
+<link rel="stylesheet" href="../web/guia.css?v=5b0c0d05">
+<link rel="stylesheet" href="../web/tema.css?v=5b0c0d05">
+<link rel="stylesheet" href="../web/bienvenida.css?v=5b0c0d05">
+<link rel="stylesheet" href="../web/forja.css?v=5b0c0d05">
+<script src="../web/tema.js?v=5b0c0d05"></script>
+<link rel="icon" href="../web/favicon.svg?v=5b0c0d05" type="image/svg+xml">
+<meta name="theme-color" content="#0a0a0b">
+</head>
+<body class="fj-app" data-seccion="classroom" data-raiz="/">
+<script src="../web/redes.js?v=5b0c0d05"></script>
+<script src="../web/guias-web.js?v=5b0c0d05"></script>
+<script src="../web/categorias.js?v=5b0c0d05"></script>
+<script src="../web/comun.js?v=5b0c0d05"></script>
+<script src="../web/modulos.js?v=5b0c0d05"></script>
+
+<main class="fj-guia" data-slug="clona-y-mejora-cualquier-app-con-replica-skill">
+  <div class="fj-guia-col">
+    <nav class="fj-miga" aria-label="Ruta" id="fj-miga"></nav>
+    <div class="fj-card fj-acciones" id="fj-acciones"></div>
+    <nav class="fj-card fj-saltos" id="fj-saltos" aria-label="Partes de la guía"></nav>
+    <article class="lectura" id="guia"></article>
+  </div>
+  <aside class="fj-card fj-lista-mod" id="fj-lista" aria-label="Guías del módulo"></aside>
+</main>
+<script>var GUIA = {"slug": "clona-y-mejora-cualquier-app-con-replica-skill", "post": "CLONAR", "t": "Clona y mejora cualquier app con Claude usando Replica Skill", "d": "Instala Replica Skill (gratis, 11 skills) y sigue el recorrido completo: analizar una app, reconstruirla, probarla, corregir lo que sus usuarios odian y ponerla en tu dominio.", "tema": "Crea tu app", "min": 10, "fichaNombre": "Replica Skill", "ficha": [["Qué es", "Un conjunto de 11 skills para Claude que analizan una app, la reconstruyen, la prueban, buscan lo que sus usuarios critican y publican tu versión."], ["Necesitas", "Claude Code y Python 3.8 o más nuevo. No hay nada que instalar con pip, no pide cuenta ni clave."], ["Cuánto cuesta", "Es gratis y tiene licencia MIT. Usas tu plan de Claude como siempre."], ["Qué no hace", "No copia código, logos ni marcas de la app original, no entra detrás de un login ajeno y no garantiza un clon perfecto. Tampoco es asesoría legal."]], "secciones": [{"h": "Qué hace y por qué importa", "p": ["Replica Skill no es una skill: son once, cada una con una función, que se pasan el trabajo entre sí. Una analiza la app que quieres clonar, otra la reconstruye, otra la prueba buscando fallos y otra lee las quejas de los usuarios para proponer lo que falta.", "El resultado no es una maqueta ni una copia: es una versión que funciona y que corrige lo que la gente odia de la original. Esa es la que puedes ofrecer o vender como tuya."], "aviso": "Reconstruye funciones y patrones de uso con tu propia marca. No copia el código ni la identidad de la app original."}, {"h": "Instálala", "p": ["Tienes tres caminos. El más simple es pegarle el link a Claude y pedirle que la instale."], "pasos": ["Camino rápido: pega en Claude el link https://github.com/Jakeschincariol/replica-skill y escribe «instala la skill».", "Como plugin, en Claude Code: /plugin marketplace add Jakeschincariol/replica-skill y después /plugin install replica-skill@replica-skill. Con este camino los comandos llevan prefijo, por ejemplo /replica-skill:replica-recon.", "Copia manual, para usar los comandos sin prefijo: git clone https://github.com/Jakeschincariol/replica-skill.git y después cp -r replica-skill/replica-* ~/.claude/skills/. Para usarla solo en un proyecto, copia las mismas carpetas a .claude/skills/ de ese repo."], "aviso": "Sin Claude Code puedes pegar un solo SKILL.md en un chat, pero pierdes las herramientas de Python."}, {"h": "Las 11 skills, en el orden en que se usan", "lista": ["/replica-recon: analiza la app por dentro (pantallas, flujos, componentes y modelo de datos).", "/replica-architect: define el stack, la base de datos y la API.", "/replica-design: arma el sistema de diseño.", "/replica-build: construye la app pantalla por pantalla a partir del análisis.", "/replica-backend: usuarios, base de datos, pagos e integraciones.", "/replica-test: prueba cada flujo y anota los fallos.", "/replica-diff: compara tu clon con el original y le pone nota.", "/replica-entrepreneur: lee las quejas de los usuarios de la original y propone qué arreglar y con qué enfoque diferenciarte.", "/replica-brand: le cambia el nombre y la marca a tu versión.", "/replica-launch: landing, precios y ficha para la tienda.", "/replica-deploy: la publica en tu dominio."], "p": ["Cada skill guarda lo suyo en la carpeta replica/ de tu proyecto y la siguiente lo lee, así que no tienes que repetir nada entre pasos."]}, {"h": "Tu primera app, paso a paso", "pasos": ["Elige una app que te cobre una suscripción que no quieres seguir pagando, o una que otros usan y tiene mala fama en las reseñas.", "Crea una carpeta vacía para el proyecto y abre Claude Code ahí.", "Ejecuta /replica-recon con la dirección web de la app. Lee solo fuentes públicas: su centro de ayuda, la página de precios, la ficha de la tienda y tu propia cuenta.", "Sigue en el orden de la lista: architect, design, build y backend. Revisa lo que genera cada una antes de pasar a la siguiente.", "Ejecuta /replica-test y /replica-diff y deja que corrija lo que encuentre hasta que la nota te convenza.", "Ejecuta /replica-entrepreneur: es la que investiga las opiniones de los usuarios y saca las funciones que faltan, los problemas sin resolver y lo que más critican. Aplícalo en tu versión.", "Cierra con brand, launch y deploy cuando quieras publicarla."], "aviso": "/replica-deploy no publica hasta que la revisión de marca esté limpia. Es una protección: no la saltes."}, {"h": "Qué tener en cuenta antes de vender un clon", "lista": ["Es una reconstrucción de funciones y de la forma de usar la app, no una copia de código ni de marca.", "Solo lee páginas públicas y tu propia cuenta: no entra detrás de cuentas ajenas ni salta pagos.", "No hay garantía de un clon perfecto: pruébalo con usuarios reales antes de cobrar.", "Para vender o publicar algo parecido a un producto conocido, revisa los términos de la app original y consulta a un abogado si el negocio es serio."]}], "faq": [{"q": "¿De verdad es gratis?", "a": "Sí. Es de código abierto con licencia MIT, sin registro ni claves. Lo que gastas es el uso de tu plan de Claude."}, {"q": "¿Sirve sin saber programar?", "a": "Sí para seguir el recorrido, porque Claude hace el trabajo. Ayuda saber qué es una base de datos y un dominio, pero la guía te lleva paso a paso."}, {"q": "¿Por qué los comandos me aparecen con un prefijo?", "a": "Porque la instalaste como plugin. Si prefieres /replica-recon a secas, usa la copia manual a ~/.claude/skills/."}], "fuentes": ["https://github.com/Jakeschincariol/replica-skill", "https://www.everydev.ai/tools/replica-skill"], "cat": "desarrollo", "parte": "construi"};</script>
+
+<script src="../web/shell.js?v=5b0c0d05"></script>
+<script src="../web/rutas.js?v=5b0c0d05"></script>
+<script src="../web/logos.js?v=5b0c0d05"></script>
+<script src="../web/guia.js?v=5b0c0d05"></script>
+<script src="../web/guia-forja.js?v=5b0c0d05"></script>
+<script src="../web/bienvenida.js?v=5b0c0d05"></script>
+</body>
+</html>
