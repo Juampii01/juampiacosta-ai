@@ -274,3 +274,9 @@ details p { margin-top: 10px; }
 @media (max-width: 760px) { .lectura ul.g-lista { grid-template-columns: minmax(0, 1fr); } }
 .g-creditos p { color: var(--muted); font-size: 13px; margin-top: 8px; max-width: 60ch; }
 .g-creditos li { color: var(--muted); font-size: 13px; }
+
+.g-completo { display: grid; gap: 10px; margin: 34px 0 0; padding: 26px 22px; border-radius: 20px; border: 1px solid rgba(255, 90, 31, .55); }
+.g-completo h3 { margin: 0; font-size: 22px; letter-spacing: -.01em; line-height: 1.25; }
+.g-completo p { margin: 0; color: var(--muted); line-height: 1.55; }
+.g-completo .btn-blanco { justify-self: start; margin-top: 4px; }
+.g-completo small { color: var(--muted); }
