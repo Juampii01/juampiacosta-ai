@@ -134,7 +134,7 @@ var FJ = (function () {
 // También se abre sola con ?desbloquear= en la URL (middleware.js lo manda acá cuando abre una guía paga).
 (function () {
   if (!FJ.gratis) return;
-  var HOTMART = "https://pay.hotmart.com/J108404247X?off=8flev061", MPAGO = "https://mpago.la/1Q8PbXK";
+  var HOTMART = "https://pay.hotmart.com/J108404247X?off=9dq6s46q", MPAGO = "https://mpago.la/1Q8PbXK";
   var email = "", caja = null, previo = null;
   fetch("/api/cuenta", { credentials: "same-origin" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (d) { if (d && d.email) email = d.email; }).catch(function () {});
   function ok(t) { return '<li><svg viewBox="0 0 24 24" aria-hidden="true">' + '<path d="M5 12l5 5L20 7"/>' + '</svg><span>' + t + '</span></li>'; }
