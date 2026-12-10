@@ -6576,6 +6576,178 @@
   "parte": "úsalo"
  },
  {
+  "slug": "5-plugins-para-claude-code",
+  "post": "PLUGINS",
+  "t": "5 plugins para Claude Code: memoria, menos tokens y un plan B cuando se acaba el límite",
+  "d": "OmniRoute, claude-mem, Edgee, Claude Code Setup y Task Observer: qué hace cada uno, cómo instalarlo con el comando oficial y qué revisar antes de dejarlo corriendo.",
+  "tema": "Skills y plugins",
+  "min": 11,
+  "fichaNombre": "los 5 plugins",
+  "ficha": [
+   [
+    "Qué es",
+    "Cinco herramientas gratis y de código abierto que se suman a Claude Code. No todas son plugins en sentido estricto: unas se instalan con /plugin, otras con npm, un comando de terminal o una skill."
+   ],
+   [
+    "Para qué sirven",
+    "Que Claude se acuerde de tus proyectos, gastar menos tokens, tener un plan B cuando llegas al límite, configurar Claude Code bien desde el día uno y que tus skills mejoren solas."
+   ],
+   [
+    "Necesitas",
+    "Claude Code instalado. Node.js para algunos. Terminal abierta."
+   ],
+   [
+    "Cuánto cuesta",
+    "Los cinco se pueden usar gratis. OmniRoute usa los planes gratis de otros proveedores, cada uno con sus límites. Edgee pide crear una cuenta."
+   ],
+   [
+    "Ojo",
+    "Dos de ellos (OmniRoute y Edgee) se ponen en el medio entre Claude Code y el modelo: tus pedidos pasan por ellos. Lee la sección de cuidados antes de instalar."
+   ]
+  ],
+  "secciones": [
+   {
+    "h": "Qué instalar primero",
+    "p": [
+     "Si recién empiezas, no instales los cinco el mismo día. Cada uno cambia algo distinto en cómo trabaja Claude Code, y si instalas todo junto no sabes cuál te ayudó (o cuál te rompió algo).",
+     "Este es el orden que te recomiendo:"
+    ],
+    "lista": [
+     "<b>1. Claude Code Setup</b>: es el oficial de Anthropic y solo lee tu proyecto. Es el más seguro para empezar.",
+     "<b>2. claude-mem</b>: memoria entre sesiones. Es el que más se nota en el día a día.",
+     "<b>3. Task Observer</b>: una skill que se queda mirando cómo trabajas y te propone mejoras a tus otras skills.",
+     "<b>4. Edgee</b>: compresión de lo que se manda al modelo, para que el plan dure más.",
+     "<b>5. OmniRoute</b>: el plan B para cuando llegas al límite. Es el más potente y el que más configuración pide, así que va al final."
+    ]
+   },
+   {
+    "h": "1. Claude Code Setup: que Claude te diga qué instalar",
+    "p": [
+     "Es un plugin oficial de Anthropic. Escanea tu proyecto y te recomienda qué automatizaciones te convienen: hooks, skills, servidores MCP y subagentes. No cambia nada por su cuenta: solo lee y te sugiere.",
+     "Sirve mucho cuando no sabes qué existe. En vez de buscar a ciegas, le pides que mire tu código y que te arme la lista."
+    ],
+    "pasos": [
+     "Abre Claude Code dentro de la carpeta de tu proyecto.",
+     "Instala el plugin con este comando: <code>/plugin install claude-code-setup@claude-plugins-official</code>",
+     "Recarga los plugins con <code>/reload-plugins</code> si Claude Code te lo pide.",
+     "Pídele que revise tu proyecto con el prompt de abajo y lee las recomendaciones antes de instalar nada."
+    ],
+    "prompts": [
+     {
+      "t": "Pedir recomendaciones para tu proyecto",
+      "c": "Recomiéndame automatizaciones para este proyecto. Quiero la lista corta: lo más útil primero, y para cada una dime qué problema resuelve y cómo se instala. No instales nada todavía."
+     }
+    ]
+   },
+   {
+    "h": "2. claude-mem: que Claude se acuerde de tu proyecto",
+    "p": [
+     "Cada sesión nueva de Claude Code arranca sin saber qué hiciste ayer. claude-mem guarda en tu computadora un registro de lo que hizo Claude y lo trae de vuelta cuando hace falta, así no tienes que volver a explicarle el proyecto.",
+     "Es de código abierto (licencia Apache-2.0)."
+    ],
+    "pasos": [
+     "En la terminal, ejecuta: <code>npx claude-mem install</code>",
+     "Si prefieres instalarlo desde Claude Code, usa estos dos comandos: <code>/plugin marketplace add thedotmack/claude-mem</code> y después <code>/plugin install claude-mem</code>",
+     "Reinicia Claude Code, trabaja un rato y abre una sesión nueva: Claude ya debería tener contexto de lo anterior."
+    ],
+    "aviso": "claude-mem viene con estadísticas de uso anónimas activadas. Si no las quieres, apágalas con: npx claude-mem telemetry disable"
+   },
+   {
+    "h": "3. Task Observer: que tus skills mejoren solas",
+    "p": [
+     "Task Observer es una skill (una carpeta de instrucciones) que se queda atenta mientras trabajas. Si corriges a Claude, expresas una preferencia o repites una tarea parecida muchas veces, lo anota y te propone dos cosas: mejorar una skill que ya tienes o crear una nueva a partir de lo que haces.",
+     "Un detalle importante: no modifica tus skills instaladas por su cuenta. Prepara el cambio y tú decides si lo instalas."
+    ],
+    "pasos": [
+     "En la terminal, instálala con: <code>npx skills add rebelytics/one-skill-to-rule-them-all --skill task-observer</code> (agrega <code>-g</code> si quieres usarla en todos tus proyectos).",
+     "Pídele a Claude que te agregue la línea de activación en tu archivo CLAUDE.md, para que se active al empezar cada sesión de trabajo.",
+     "Trabaja normal. Al final de la sesión, Claude te muestra lo que anotó. Revísalo y acepta solo lo que te sirva."
+    ],
+    "prompts": [
+     {
+      "t": "Activar Task Observer en tu proyecto",
+      "c": "Acabo de instalar la skill task-observer. Revisa si mi CLAUDE.md ya tiene la línea de activación que pide la skill. Si no la tiene, agrégala (créalo si no existe) y muéstrame exactamente qué agregaste. No toques nada más."
+     }
+    ],
+    "aviso": "La skill es de Eoghan Henn y está bajo licencia CC BY 4.0: puedes usarla y adaptarla dando crédito."
+   },
+   {
+    "h": "4. Edgee: menos tokens por cada pedido",
+    "p": [
+     "Edgee es una puerta de entrada (gateway) de código abierto que se pone entre Claude Code y la API de Anthropic. Antes de que cada pedido salga, quita lo repetido y comprime lo que sobra, para que gastes menos de tu plan.",
+     "Sus anuncios hablan de ahorros de entre 26 % y 50 %, pero depende de tu tipo de trabajo. Mídelo tú: Edgee muestra cuántos tokens mandas y cuántos ahorras."
+    ],
+    "pasos": [
+     "Instálalo en Mac o Linux con: <code>curl -fsSL https://install.edgee.ai | bash</code>. En Mac también sirve <code>brew install edgee-ai/tap/edgee</code>. En Windows, en PowerShell: <code>irm https://edgee.ai/install.ps1 | iex</code>",
+     "Ejecuta <code>edgee init</code>: te abre el navegador para crear una cuenta o entrar.",
+     "Abre Claude Code a través de Edgee con: <code>edgee launch claude</code>",
+     "Cuando termines una sesión, mira el resumen de ahorro y decide si te conviene dejarlo siempre activado."
+    ],
+    "aviso": "Como pasa por Edgee todo lo que le mandas a Claude, no lo uses con proyectos con datos de clientes o secretos hasta que hayas leído su política de privacidad."
+   },
+   {
+    "h": "5. OmniRoute: tu plan B cuando se acaba el límite",
+    "p": [
+     "OmniRoute corre en tu computadora y le da a Claude Code una sola dirección (<code>http://localhost:20128/v1</code>) detrás de la cual hay cientos de proveedores de modelos. Si llegas al límite de tu plan o un proveedor falla, cambia solo a otro, incluidos los que tienen plan gratis.",
+     "Sobre los números: sus propias páginas cuentan los proveedores y los tokens gratis de dos maneras. Según el README actual, la suma real de cuotas gratis ronda los 90 millones de tokens por mes, y la cifra de miles de millones que se ve en algunos videos cuenta varias veces la misma cuota. Cuenta con el número chico, que es el que se parece a lo que vas a poder usar.",
+     "Son planes gratis de terceros, no de OmniRoute: cada proveedor pone sus límites y condiciones, y tienes que crear tu cuenta en cada uno. Es de código abierto (licencia MIT)."
+    ],
+    "pasos": [
+     "Instálalo con: <code>npm install -g omniroute</code> y después ejecuta <code>omniroute</code>.",
+     "Abre el panel que se levanta en tu computadora y crea una clave en la sección API Keys.",
+     "Conecta tus proveedores: empieza con uno o dos que tengan plan gratis y pon tus propias claves.",
+     "Pídele a Claude Code que lo conecte leyendo la documentación actual (prompt de abajo): la forma de configurarlo cambia entre versiones."
+    ],
+    "prompts": [
+     {
+      "t": "Conectar Claude Code a OmniRoute",
+      "c": "Tengo OmniRoute corriendo en http://localhost:20128/v1 y una clave creada en su panel (guardada en la variable de entorno OMNIROUTE_API_KEY, no me la pidas en el chat). Lee la documentación actual de github.com/diegosouzapw/OmniRoute, en especial la parte de herramientas de línea de comandos, y configura Claude Code para que use OmniRoute. Dime cómo arrancarlo y cómo volver a mi Claude normal."
+     }
+    ],
+    "aviso": "Úsalo para tareas chicas y para seguir trabajando cuando te quedas sin plan. Los modelos gratis rinden menos que Claude en tareas largas: para lo importante, vuelve a Claude."
+   },
+   {
+    "h": "Qué revisar antes de instalar cualquier plugin",
+    "lista": [
+     "<b>Quién lo publica</b>: el de Anthropic (Claude Code Setup) tiene un respaldo que no tiene un repo cualquiera. De los demás, mira quién es el autor, cuántas personas lo usan y cuándo se actualizó por última vez.",
+     "<b>Qué puede hacer</b>: un plugin puede correr comandos y leer tus archivos. Pídele a Claude que lea el repo y te explique qué hace antes de instalarlo.",
+     "<b>Si se pone en el medio</b>: OmniRoute y Edgee ven lo que le mandas al modelo. No los uses con datos sensibles sin entender a dónde va cada cosa.",
+     "<b>Cuánto pesa</b>: con <code>claude plugin details nombre-del-plugin</code> puedes ver cuántos tokens suma un plugin a cada sesión.",
+     "<b>Cómo se desinstala</b>: antes de instalar, anota cómo se saca. Si algo no te gusta, lo apagas en un minuto."
+    ],
+    "aviso": "Los comandos y las cifras de estas herramientas cambian seguido. Si algún comando no funciona, copia el texto del error y pégaselo a Claude junto con el link del repo."
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿Tengo que instalar los cinco?",
+    "a": "No. Empieza por Claude Code Setup y claude-mem. Suma los demás de a uno, cuando tengas un motivo: Edgee si se te acaba el plan muy rápido, OmniRoute si necesitas un plan B, Task Observer si ya usas skills."
+   },
+   {
+    "q": "¿Son gratis de verdad?",
+    "a": "Sí, los cinco se pueden usar sin pagar. Lo que sí tiene límites son los planes gratis de otros proveedores que OmniRoute conecta, y Edgee pide crear una cuenta. Tu plan de Claude se sigue pagando como siempre."
+   },
+   {
+    "q": "¿Funcionan en Windows?",
+    "a": "Sí, con matices: Edgee tiene instalador para PowerShell y los comandos con npm o /plugin funcionan igual. Si algo falla, pásale el error a Claude Code y pídele que lo resuelva para tu sistema."
+   },
+   {
+    "q": "¿Puedo romper mi Claude Code si instalo uno?",
+    "a": "Es poco probable y se puede deshacer. Claude Code Setup solo lee, claude-mem y Task Observer se desinstalan, y Edgee y OmniRoute solo actúan cuando abres Claude Code a través de ellos: con tu comando de siempre vuelves a tu Claude normal."
+   }
+  ],
+  "fuentes": [
+   "https://claude.com/plugins/claude-code-setup",
+   "https://github.com/thedotmack/claude-mem",
+   "https://github.com/rebelytics/one-skill-to-rule-them-all",
+   "https://www.edgee.ai/docs/integrations/claude-code",
+   "https://github.com/edgee-ai/edgee",
+   "https://github.com/diegosouzapw/OmniRoute"
+  ],
+  "cat": "skills",
+  "parte": "úsalo"
+ },
+ {
   "slug": "22-skills-claude-code",
   "post": "SKILLS",
   "t": "Las 22 mejores skills para Claude Code, con su instalación",
