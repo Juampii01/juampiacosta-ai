@@ -345,7 +345,8 @@
     "tareas-programadas-en-claude-code",
     "claude-code-desde-el-celular-y-la-web",
     "codex-dentro-de-claude-code",
-    "webs-con-ia-3-skills-2-conectores"
+    "webs-con-ia-3-skills-2-conectores",
+    "posiciona-tu-web-con-claude-seo-y-un-solo-comando"
    ],
    "prompts": [
     "Instalar con un solo mensaje",
@@ -407,7 +408,8 @@
     "d": "Skills listas para tareas de marketing y redes.",
     "items": [
      "LinkedIn Agent: 11 skills",
-     "Replica Skill"
+     "Replica Skill",
+     "Claude SEO"
     ]
    },
    {

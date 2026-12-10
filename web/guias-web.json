@@ -14870,6 +14870,143 @@
   "parte": "construi"
  },
  {
+  "slug": "posiciona-tu-web-con-claude-seo-y-un-solo-comando",
+  "post": "GOOGLE",
+  "t": "Posiciona tu web con Claude Code y un solo comando: /seo audit",
+  "d": "Instala el skill gratis Claude SEO, pega el link de tu sitio y recibe una auditoría con un plan de acción por prioridad: si Google y las IA pueden leer y citar tu contenido, si tienes los datos estructurados y qué te frena en lo técnico. Después Claude lo corrige contigo, punto por punto.",
+  "tema": "Claude Code",
+  "min": 9,
+  "fichaNombre": "Claude SEO",
+  "ficha": [
+   [
+    "Qué es",
+    "Un skill gratis y de código abierto (licencia MIT) para Claude Code, creado por Agrici Daniel. Audita tu sitio con agentes especialistas que trabajan en paralelo."
+   ],
+   [
+    "Necesitas",
+    "Claude Code 1.0.33 o superior, Python 3.11 a 3.14 y Node.js instalado. Funciona en macOS, Linux y Windows."
+   ],
+   [
+    "Cuánto cuesta",
+    "El skill es gratis y no pide claves de API. Las extensiones opcionales pueden conectarse a servicios de pago con tus propias cuentas."
+   ],
+   [
+    "Qué no hace",
+    "No te posiciona solo ni garantiza un puesto: encuentra qué falta y propone el plan. Los cambios los revisas y los aplicas tú, con Claude."
+   ]
+  ],
+  "secciones": [
+   {
+    "h": "Qué cambió en Google y por qué importa",
+    "p": [
+     "Cuando alguien busca algo, Google muestra cada vez más una respuesta escrita por IA arriba de los resultados, y mucha gente no baja hasta los links. Si esa respuesta cita a tu competencia y no a ti, el cliente decide antes de enterarse de que existes.",
+     "Aparecer ahí no se compra con un truco: depende de que tu sitio se pueda leer y entender bien (contenido claro, datos estructurados, parte técnica sana). Justo eso es lo que revisa este skill."
+    ],
+    "aviso": "Nadie puede prometer que Google te ponga primero. Lo que sí puedes hacer es quitar los obstáculos que te dejan fuera y reforzar lo que ayuda a que te citen."
+   },
+   {
+    "h": "Qué es Claude SEO y qué revisa",
+    "p": [
+     "Es un skill de Claude Code con muchos subskills y agentes especialistas. Al lanzar una auditoría completa, detecta el tipo de negocio (SaaS, local, e-commerce, medio o agencia), ajusta las revisiones y reparte el trabajo entre hasta 18 agentes que corren al mismo tiempo."
+    ],
+    "lista": [
+     "SEO técnico: rastreo, indexación, velocidad y la parte técnica que te puede estar frenando.",
+     "Contenido y E-E-A-T: calidad del contenido y señales de experiencia y confianza.",
+     "Datos estructurados (Schema.org): detecta, valida y puede generar el marcado que Google usa para entenderte.",
+     "Búsqueda con IA (GEO): si las respuestas de IA pueden leer y citar tu contenido.",
+     "Plan de acción: los hallazgos salen ordenados por impacto, con la razón de cada recomendación y cómo comprobar que funcionó."
+    ]
+   },
+   {
+    "h": "Instálalo",
+    "p": [
+     "Hay dos caminos. El más corto es el del marketplace de plugins, dentro de Claude Code. Después de instalar, el comando de preparación crea el entorno de Python propio del skill y descarga un navegador interno."
+    ],
+    "pasos": [
+     "Abre Claude Code en tu terminal escribiendo claude.",
+     "Agrega el marketplace: /plugin marketplace add AgriciDaniel/claude-seo",
+     "Instala el plugin: /plugin install claude-seo@agricidaniel-claude-seo",
+     "Prepara el entorno: /seo setup",
+     "Comprueba que todo esté listo: /seo doctor"
+    ],
+    "aviso": "Si prefieres instalarlo a mano, el repositorio trae un script para macOS y Linux (install.sh) y otro para Windows (install.ps1). Lee el script antes de ejecutarlo, como con cualquier instalador."
+   },
+   {
+    "h": "Tu primera auditoría, paso a paso",
+    "pasos": [
+     "Con Claude Code abierto, escribe: /seo audit https://tuweb.com (usa el link real de tu sitio).",
+     "Espera: una auditoría completa tarda unos 10 a 15 minutos. Los agentes trabajan en paralelo y Claude te va contando qué encuentra.",
+     "Lee el plan de acción: viene ordenado por prioridad. Empieza por lo de arriba.",
+     "Revisa el informe guardado: los reportes quedan en archivos Markdown dentro de tu carpeta de trabajo.",
+     "Si quieres ir a una sola página, usa /seo page https://tuweb.com/pagina para un análisis a fondo."
+    ]
+   },
+   {
+    "h": "Pídele a Claude que lo corrija contigo",
+    "p": [
+     "Lo mejor de tenerlo dentro de Claude Code es que el mismo Claude puede aplicar los arreglos si tu sitio está en tu computador. Hazlo de a un punto, revisando cada cambio antes de aceptarlo."
+    ],
+    "prompts": [
+     {
+      "t": "Corregir el plan punto por punto",
+      "c": "Toma el plan de acción de la auditoría que acabas de hacer y vamos corrigiéndolo punto por punto, empezando por el de mayor prioridad. Antes de cambiar algo, explícame qué vas a modificar y por qué, y espera mi OK. Cuando termines un punto, dime cómo comprobar que quedó bien."
+     },
+     {
+      "t": "Datos estructurados para mi negocio",
+      "c": "Revisa si mi sitio tiene datos estructurados (Schema.org) y propón el marcado que le falta a mi negocio: [TIPO DE NEGOCIO, CIUDAD, SERVICIOS]. Muéstrame el código antes de agregarlo."
+     },
+     {
+      "t": "Explicarme el informe sin tecnicismos",
+      "c": "Resume la auditoría en lenguaje simple para el dueño de un negocio: qué está bien, qué me está costando clientes y las 5 acciones que más mueven la aguja. Sin jerga."
+     }
+    ]
+   },
+   {
+    "h": "Otros comandos útiles",
+    "lista": [
+     "/seo technical <url>: auditoría técnica en varias categorías.",
+     "/seo schema <url>: detecta, valida y genera datos estructurados.",
+     "/seo geo <url>: optimización para respuestas de IA y AI Overviews.",
+     "/seo local <url>: SEO local (ficha de Google, reseñas, mapa).",
+     "/seo content <url>: calidad de contenido y E-E-A-T."
+    ]
+   },
+   {
+    "h": "Antes de usarlo en un sitio ajeno",
+    "lista": [
+     "Audita tu propio sitio o el de un cliente que te lo permita.",
+     "Haz una copia o trabaja en una rama antes de dejar que Claude modifique archivos.",
+     "Los resultados son recomendaciones: verifica los cambios importantes antes de publicarlos."
+    ],
+    "aviso": "El skill corre en tu computador. Revisa siempre el código de lo que instalas, como con cualquier herramienta de terceros."
+   }
+  ],
+  "faq": [
+   {
+    "q": "¿De verdad Claude puede ponerme primero en Google?",
+    "a": "No lo garantiza nadie. Claude SEO encuentra lo que falta en tu sitio y arma el plan; el posicionamiento depende además de tu competencia, tu contenido y el tiempo."
+   },
+   {
+    "q": "¿Es gratis?",
+    "a": "Sí, el skill es de código abierto con licencia MIT y funciona sin claves de API. Claude Code necesita tu plan de Claude, y algunas extensiones opcionales usan servicios de pago con tus propias cuentas."
+   },
+   {
+    "q": "¿Cuánto demora una auditoría?",
+    "a": "Según el repositorio, una auditoría completa tarda unos 10 a 15 minutos."
+   },
+   {
+    "q": "¿Sirve para un negocio local?",
+    "a": "Sí: detecta el tipo de negocio y tiene un comando específico de SEO local (/seo local)."
+   }
+  ],
+  "fuentes": [
+   "https://github.com/AgriciDaniel/claude-seo",
+   "https://raw.githubusercontent.com/AgriciDaniel/claude-seo/main/README.md"
+  ],
+  "cat": "claude-code",
+  "parte": "construi"
+ },
+ {
   "slug": "escribi-la-especificacion-antes-de-programar",
   "t": "Escribe la especificación antes de programar",
   "d": "Un documento corto que dice qué hace tu app, para quién, qué pantallas tiene, qué datos guarda y qué no hace. Claude lo usa como guía para construir.",
