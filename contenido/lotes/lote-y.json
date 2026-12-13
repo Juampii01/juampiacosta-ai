@@ -1,0 +1,123 @@
+{
+ "guias": [
+  {
+   "slug": "captar-propiedades-con-claude-e-instagram",
+   "post": "IA",
+   "t": "Cómo captar propiedades con Claude e Instagram: megaprompt y campaña paso a paso",
+   "d": "Un megaprompt que le pide a Claude el guion para hablarle al propietario de tu zona, a quién mostrarle el anuncio y qué preguntas hacerle para filtrar a los que quieren vender pronto. Después lo conviertes en video con un avatar y lo subes como campaña en Instagram.",
+   "tema": "Vender IA",
+   "min": 8,
+   "fichaNombre": "Captar propiedades",
+   "ficha": [
+    [
+     "Qué es",
+     "Un método en cuatro pasos para que Claude te prepare el guion, la segmentación y las preguntas de filtro de una campaña que busca propietarios que quieren vender."
+    ],
+    [
+     "Necesitas",
+     "Una cuenta de Claude, una cuenta de HeyGen (o grabarte tú) y una cuenta de Instagram y Facebook conectada a Meta Ads para correr la campaña."
+    ],
+    [
+     "Cuánto cuesta",
+     "Claude y HeyGen tienen versiones gratis y de pago con límites que cambian con el tiempo, y la campaña tiene el presupuesto que tú decidas gastar en anuncios. Revisa los planes vigentes antes de empezar."
+    ],
+    [
+     "Qué no hace",
+     "No te garantiza propiedades ni plazos: te ahorra el trabajo de armar el mensaje y el filtro. Tasar, visitar y cerrar la captación sigue siendo tu trabajo."
+    ]
+   ],
+   "secciones": [
+    {
+     "h": "La idea en una línea",
+     "p": [
+      "Hoy la mayoría de los corredores consigue propiedades por referidos o llamando a su base de contactos. Este método invierte el orden: le muestras un anuncio a propietarios de tu zona, y los que quieren vender te escriben por mensaje privado ya filtrados."
+     ]
+    },
+    {
+     "h": "Paso 1: pega el megaprompt en Claude",
+     "p": [
+      "Abre Claude, pega el megaprompt de abajo y reemplaza las dos partes entre corchetes: el tipo de propiedad y la zona que quieres captar. Con eso, en pocos segundos te entrega el guion, la segmentación y las preguntas de filtro."
+     ],
+     "prompts": [
+      {
+       "t": "Megaprompt de captación de propiedades",
+       "c": "Actúa como un experto en captación de propiedades para corredores inmobiliarios. Voy a captar propiedades de este tipo: [TIPO DE PROPIEDAD: casa, departamento, terreno, local]. En esta zona: [ZONA O BARRIO, CIUDAD].\n\nEntrégame tres cosas, en este orden:\n\n1) GUION DE VIDEO (25 a 30 segundos, para decirlo a cámara). Háblale directo al propietario de ese tipo de propiedad en esa zona. Debe tener: un gancho con el problema real que enfrenta (por ejemplo: que su propiedad lleva meses publicada y no se vende, o que no sabe en cuánto tasarla), una frase que muestre la urgencia de actuar ahora y un cierre con una sola acción: escribirme por mensaje privado. Lenguaje simple, sin tecnicismos, sin prometer plazos ni precios de venta.\n\n2) SEGMENTACIÓN PARA EL ANUNCIO. A quién mostrarle el video: zona geográfica, rango de edad razonable, intereses y comportamientos útiles. Explícame brevemente por qué eliges cada uno.\n\n3) PREGUNTAS DE FILTRO. De 3 a 5 preguntas cortas para que me respondan por mensaje y yo sepa quién quiere vender a corto plazo (por ejemplo: si es dueño, en qué zona está la propiedad, para cuándo quiere vender, si ya la tiene publicada con otra inmobiliaria). Ordénalas de la más simple a la más reveladora.\n\nNo inventes datos de mercado ni cifras. Si te falta información para hacerlo bien, pregúntamela antes de escribir."
+      }
+     ],
+     "aviso": "Lee lo que te devuelve antes de usarlo. Cambia cualquier frase que no suene a ti y borra cualquier promesa de precio o de plazo de venta que no puedas cumplir."
+    },
+    {
+     "h": "Paso 2: la segmentación y las preguntas de filtro",
+     "p": [
+      "Claude te dice a quién mostrarle el anuncio y qué preguntarle a cada propietario. Las preguntas de filtro son lo importante: sirven para que te escriban solo los que quieren vender a corto plazo y no pierdas tiempo con curiosos."
+     ],
+     "lista": [
+      "Anota la segmentación que te propone: zona, edad e intereses.",
+      "Elige de 3 a 5 preguntas de filtro y déjalas listas para mandarlas cuando alguien responda al anuncio.",
+      "Si una pregunta te parece invasiva o poco natural, pídele a Claude que la reescriba más amable."
+     ]
+    },
+    {
+     "h": "Paso 3: convierte el guion en video con un avatar",
+     "p": [
+      "Pasa el guion por HeyGen. Cargas fotos tuyas y la plataforma arma un avatar con tu aspecto que dice el guion a cámara, así el propietario te ve a ti sin que tengas que grabarte."
+     ],
+     "pasos": [
+      "Entra a HeyGen y crea un avatar a partir de tus fotos.",
+      "Pega el guion que te dio Claude.",
+      "Elige una voz en español que se parezca a la tuya.",
+      "Genera el video, míralo completo y corrige el texto si algo suena raro."
+     ],
+     "aviso": "Usa solo fotos y una voz tuyas, o de alguien que te dio permiso. Si Instagram o Meta piden indicar que el contenido está hecho con IA, indícalo."
+    },
+    {
+     "h": "Paso 4: súbelo como campaña en Instagram",
+     "p": [
+      "Crea una campaña de anuncios en Meta (Instagram y Facebook) con el video y con la segmentación del paso 2. Configura el objetivo de mensajes, para que quien se interese te escriba por privado, y ahí le mandas las preguntas de filtro."
+     ],
+     "pasos": [
+      "Entra al Administrador de anuncios de Meta y crea una campaña con objetivo de mensajes.",
+      "Sube el video del avatar como anuncio.",
+      "Carga la segmentación que te propuso Claude.",
+      "Define un presupuesto diario chico para empezar y mira los resultados unos días antes de subirlo.",
+      "Cuando alguien te escriba, mándale las preguntas de filtro."
+     ],
+     "aviso": "Los anuncios de inmuebles pueden tener reglas especiales según el país (por ejemplo, límites de segmentación). Revisa las políticas de publicidad de Meta para tu país antes de publicar."
+    },
+    {
+     "h": "Después de que te escriben",
+     "lista": [
+      "Responde rápido: la primera respuesta marca si el propietario sigue la conversación.",
+      "Usa las preguntas de filtro y prioriza a los que quieren vender pronto.",
+      "Propón una visita o una tasación; ahí ya es tu trabajo de corredor.",
+      "Anota qué anuncio y qué guion generaron más mensajes y repite lo que funcionó."
+     ]
+    }
+   ],
+   "faq": [
+    {
+     "q": "¿Cuántas propiedades voy a captar con esto?",
+     "a": "No hay un número garantizado. Depende de tu zona, del anuncio, del presupuesto y de cómo atiendas los mensajes. El método te ahorra armar el mensaje y el filtro; el resultado hay que medirlo con tu propia campaña."
+    },
+    {
+     "q": "¿Necesito HeyGen para que funcione?",
+     "a": "No. Si prefieres, grabas tú el guion con tu celular. El avatar sirve para no tener que grabarte cada vez."
+    },
+    {
+     "q": "¿Sirve para cualquier tipo de propiedad?",
+     "a": "Sí: cambias el tipo de propiedad y la zona en el megaprompt y Claude adapta el guion, la segmentación y las preguntas."
+    },
+    {
+     "q": "¿Puedo pedirle a Claude que ajuste el guion?",
+     "a": "Sí. Pídele que lo acorte, que lo haga más cercano o que cambie el gancho, y repite hasta que te suene natural."
+    }
+   ],
+   "fuentes": [
+    "https://www.facebook.com/business/ads",
+    "https://www.heygen.com"
+   ]
+  }
+ ],
+ "prompts": [],
+ "herramientas": []
+}
