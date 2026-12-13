@@ -317,7 +317,8 @@
     "sistema-ia-para-gimnasios-y-entrenadores",
     "sistema-ia-para-estudios-juridicos",
     "sistema-ia-para-agencias-de-marketing",
-    "sistema-ia-para-profesores-y-academias"
+    "sistema-ia-para-profesores-y-academias",
+    "captar-propiedades-con-claude-e-instagram"
    ],
    "prompts": [
     "Detecta qué automatizar en un rubro",
